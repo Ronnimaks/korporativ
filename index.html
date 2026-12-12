@@ -5,7 +5,7 @@
   Она общая, без имени конкретной компании и даты.
   Где живёт: https://ronnimaks.github.io/korporativ/ (репозиторий Ronnimaks/korporativ, GitHub Pages).
   Как править: каждый раздел начинается с заголовка-комментария «РАЗДЕЛ: ...».
-    Цены пакетов - раздел «ПАКЕТЫ». Цена часа в калькуляторе - константа HOUR_PRICE внизу в скрипте.
+    Цены пакетов - раздел «ПАКЕТЫ». Цена часа - блок «Почасовая съёмка» в разделе «ПАКЕТЫ».
     Контакты - раздел «КОНТАКТЫ». Ролики - video/ (см. комментарии «ЗАГЛУШКА»).
   Файлы: video/*.mp4 и *.jpg (ролики и их заставки), img/me.jpg (фото владельца).
 -->
@@ -64,7 +64,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) 0}
 .top.solid{background:rgba(11,10,9,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .logo{display:flex;flex-direction:column;line-height:1}
-.logo b{font:800 30px/1 var(--num);letter-spacing:.04em;color:var(--text)}
+.logo b{font:800 clamp(17px,2vw,24px)/1 var(--num);letter-spacing:.03em;color:var(--text);white-space:nowrap}
 .logo span{font:600 10px/1 var(--num);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:5px}
 .top .btn{padding:12px 22px;font-size:14px}
 
@@ -137,7 +137,9 @@ section{position:relative;padding:clamp(90px,12vw,160px) 0}
   radial-gradient(50% 60% at 80% 80%,rgba(199,120,47,.3),transparent 70%),#0e0c0a;display:grid;place-items:center}
 .screen{width:72%;aspect-ratio:16/9;border:1px solid rgba(244,217,163,.45);border-radius:10px;display:grid;place-items:center;box-shadow:0 0 80px rgba(224,178,106,.25);background:rgba(0,0,0,.35)}
 .screen span{font:italic 600 clamp(24px,3vw,34px)/1 var(--serif);color:var(--gold2)}
+.extra .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .extra .txt{padding:clamp(32px,4vw,52px)}
+.extra .accent{font:italic 500 clamp(22px,2.4vw,28px)/1.2 var(--serif);color:var(--gold2);margin:4px 0 18px}
 .extra h3{font:500 clamp(34px,4vw,50px)/1.02 var(--serif);margin:14px 0 18px}
 .extra p{color:#d0c6b9;margin-bottom:14px}
 .extra .btn{margin-top:10px}
@@ -261,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <!-- ===== РАЗДЕЛ: ШАПКА ===== -->
 <header class="top" id="top">
   <div class="wrap">
-    <a href="#" class="logo"><b>THU</b><span>Production</span></a>
+    <a href="#" class="logo"><b>THE HYPE UNIVERSE</b><span>Production</span></a>
     <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать дату</a>
   </div>
 </header>
@@ -354,7 +356,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <div class="media"><span class="badge">Премиум</span><video src="video/events.mp4" poster="video/events.jpg" preload="none" playsinline loop></video><div class="cap"><span>Пример результата</span><span class="play"></span></div></div>
         <div class="body">
           <h3>Премиум<em>Cinematic видео</em></h3>
-          <div class="meta"><span class="chip"><span class="num">8</span> часов съёмки</span><span class="chip">Фото + кино</span></div>
+          <div class="meta"><span class="chip"><span class="num">8</span> часов съёмки</span><span class="chip">Фото + кино</span><span class="chip"><span class="num">2</span> рилса</span><span class="chip">Режиссура и монтаж как в Netflix</span><span class="chip">Репортаж с комментариями гостей</span><span class="chip">Профессиональный саунд-дизайн</span></div>
           <p class="promise">Фильм о вашем корпоративе, который смотрится как кино на большом экране. Его будут пересматривать весь год.</p>
           <ul>
             <li><svg class="ico"><use href="#i-star"/></svg><span><b>Cinematic-фильм вечера</b><small>Сценарий, режиссура и монтаж уровня кино: каждый кадр как постер</small></span></li>
@@ -372,35 +374,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
     <!-- ДОПОЛНЕНИЕ: РОЛИК ДНЯ (SDE) -->
     <div class="extra" data-rise>
-      <div class="art"><div class="screen"><span>Ролик дня</span></div></div>
+      <div class="art"><div class="screen"><span>Ролик дня</span></div><img src="img/sde.jpg" onerror="this.remove()" alt="Гости смеются, глядя на экран с роликом вечера" loading="lazy"></div>
       <div class="txt">
         <div class="kicker">Можно добавить к любому пакету</div>
         <h3>Ролик дня - <em>SDE</em></h3>
+        <p class="accent">Увидеть себя на большом экране в тот же вечер</p>
         <p>Вечер в самом разгаре, и вдруг гаснет свет, а на большом экране появляется фильм о том, что происходило всего пару часов назад.</p>
         <p>Коллеги узнают себя, смешные интервью, первые тосты, лучшие кадры вечера. Зал смеётся, аплодирует, а ролик тут же разлетается по телефонам. Такой финал запомнят надолго.</p>
         <a href="https://t.me/ronnimaks" class="btn btn-ghost" target="_blank" rel="noopener">Хочу ролик дня</a>
       </div>
     </div>
 
-    <!-- КАЛЬКУЛЯТОР. Цена часа - константа HOUR_PRICE в скрипте внизу -->
+    <!-- ПОЧАСОВАЯ СЪЁМКА: только цена часа, без расчёта итога -->
     <div class="calc" data-rise>
       <div>
         <div class="kicker">Свой вариант</div>
-        <h3>Посчитайте <em>сами</em></h3>
-        <p>Выберите, кто нужен, и сколько часов будет идти съёмка.</p>
-        <p class="rate">Час съёмки - <span class="num">10 000</span> ₽</p>
+        <h3>Почасовая <em>съёмка</em></h3>
+        <p>Фотограф или видеограф - на ваш выбор.</p>
       </div>
-      <div>
-        <div class="pick">
-          <label><input type="checkbox" id="cPhoto" checked><span><svg class="ico"><use href="#i-cam"/></svg>Фото</span></label>
-          <label><input type="checkbox" id="cVideo" checked><span><svg class="ico"><use href="#i-video"/></svg>Видео</span></label>
-        </div>
-        <div class="hours"><span>Часов съёмки</span><span class="num" id="cHoursOut">4</span></div>
-        <input type="range" id="cHours" min="1" max="12" value="4" aria-label="Часов съёмки">
-        <div class="total">
-          <div class="price" id="cTotal"><span class="num">80 000</span><small>₽</small></div>
-          <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать</a>
-        </div>
+      <div class="total">
+        <div class="price"><span class="num">10 000</span><small>₽ / час</small></div>
+        <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать</a>
       </div>
     </div>
 
@@ -478,7 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </div>
 </section>
 
-<footer><div class="wrap"><span>© THU Production · The Hype Universe</span><span>Москва · вся Россия</span></div></footer>
+<footer><div class="wrap"><span>© The Hype Universe Production</span><span>Москва · Россия</span></div></footer>
 
 <a href="https://t.me/ronnimaks" class="btn btn-gold sticky" id="sticky" target="_blank" rel="noopener">Забронировать дату</a>
 
@@ -526,22 +520,6 @@ document.querySelectorAll('.clip, .pack .media').forEach(c => {
   });
 });
 
-/* ===== КАЛЬКУЛЯТОР =====
-   Итог = часы x цена часа x число специалистов (фото и/или видео). */
-(function(){
-  const HOUR_PRICE = 10000;
-  const ph = document.getElementById('cPhoto'), vd = document.getElementById('cVideo');
-  const hr = document.getElementById('cHours'), out = document.getElementById('cHoursOut'), tot = document.getElementById('cTotal');
-  function calc(e){
-    if (!ph.checked && !vd.checked) (e && e.target === ph ? vd : ph).checked = true; // хотя бы один специалист
-    const n = (+ph.checked) + (+vd.checked), h = +hr.value;
-    out.textContent = h;
-    hr.style.setProperty('--p', ((h - hr.min) / (hr.max - hr.min) * 100) + '%');
-    tot.innerHTML = '<span class="num">' + (h * HOUR_PRICE * n).toLocaleString('ru-RU') + '</span><small>₽</small>';
-  }
-  [ph, vd, hr].forEach(el => el.addEventListener('input', calc));
-  calc();
-})();
 </script>
 </body>
 </html>
