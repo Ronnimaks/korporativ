@@ -272,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <section class="hero" id="hero">
   <video id="heroVideo" src="video/events.mp4" poster="video/events.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="shade"></div>
-  <div class="bar t" id="barT"></div><div class="bar b" id="barB"></div>
+  <div class="bar t" id="barT"></div>
   <div class="wrap hero-in" id="heroIn">
     <div class="kicker">Новогодние корпоративы · фото и видео под ключ</div>
     <h1>Ваш корпоратив<br><em>как в кино</em></h1>
@@ -490,7 +490,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   const rise = [...document.querySelectorAll('[data-rise]')];
   const top = document.getElementById('top'), sticky = document.getElementById('sticky');
   const hv = document.getElementById('heroVideo'), hin = document.getElementById('heroIn');
-  const bT = document.getElementById('barT'), bB = document.getElementById('barB');
+  const bT = document.getElementById("barT");
   const img = document.getElementById('aboutImg');
   let ticking = false;
   function frame(){
@@ -501,7 +501,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     if (reduce) return;
     const h = Math.min(y / vh, 1);
     hv.style.transform = 'scale(' + (1 + h * .12) + ')';
-    bT.style.height = bB.style.height = (h * 11) + 'vh';
+    bT.style.height = (h * 11) + 'vh';
     hin.style.transform = 'translateY(' + (-h * 80) + 'px)';
     hin.style.opacity = 1 - h * 1.2;
     for (const el of rise){
