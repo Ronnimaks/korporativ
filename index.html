@@ -58,6 +58,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) 0}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
 .ico{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [data-rise]{will-change:transform,opacity}
+.nofx body::after{display:none}.nofx .top.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,10,9,.95)}
 
 /* ===== РАЗДЕЛ: ШАПКА ===== */
 .top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s}
@@ -481,6 +482,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
    Всё движется плавно вместе с прокруткой, без резких «появлений». */
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ДИАГНОСТИКА дёргания (временно): ?noanim - блоки без движения от прокрутки,
+     ?nofx - без зерна и размытия шапки. Обычная ссылка работает как раньше. */
+  const Q = location.search, noAnim = Q.includes('noanim');
+  if (Q.includes('nofx')) document.documentElement.classList.add('nofx');
   const rise = [...document.querySelectorAll('[data-rise]')];
   const top = document.getElementById('top'), sticky = document.getElementById('sticky');
   const hv = document.getElementById('heroVideo'), hin = document.getElementById('heroIn');
@@ -498,7 +503,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     bT.style.height = (h * 11) + 'vh';
     hin.style.transform = 'translateY(' + (-h * 80) + 'px)';
     hin.style.opacity = 1 - h * 1.2;
-    for (const el of rise){
+    if (!noAnim) for (const el of rise){
       const r = el.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .38)));
       el.style.opacity = .08 + p * .92;
