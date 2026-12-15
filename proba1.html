@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!--
+  СТРАНИЦА-ВИЗИТКА: НОВОГОДНИЕ КОРПОРАТИВЫ ПОД КЛЮЧ (THU PRODUCTION)
+  Что это: одна страница, которую владелец отправляет заказчикам корпоративов ссылкой.
+  Она общая, без имени конкретной компании и даты.
+  Где живёт: https://ronnimaks.github.io/korporativ/ (репозиторий Ronnimaks/korporativ, GitHub Pages).
+  Как править: каждый раздел начинается с заголовка-комментария «РАЗДЕЛ: ...».
+    Цены пакетов - раздел «ПАКЕТЫ». Цена часа - блок «Почасовая съёмка» в разделе «ПАКЕТЫ».
+    Контакты - раздел «КОНТАКТЫ». Ролики - video/ (см. комментарии «ЗАГЛУШКА»).
+  Файлы: video/*.mp4 и *.jpg (ролики и их заставки), img/me.jpg (фото владельца).
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогодний корпоратив как в кино | THU Production</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Фото и видеосъёмка новогоднего корпоратива под ключ. Клип вечера, рилсы, все удачные фото. Москва и вся Россия.">
+<meta property="og:title" content="Новогодний корпоратив как в кино">
+<meta property="og:description" content="Фото и видео под ключ. Вы празднуете, мы снимаем и отдаём готовое.">
+<meta property="og:image" content="img/me.jpg">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== НАСТРОЙКИ: цвета и шрифты ===== */
+:root{
+  --bg:#0b0a09; --bg2:#12100e; --card:#171411;
+  --text:#f3ede4; --muted:#a39889; --line:rgba(233,200,138,.18);
+  --gold:#e0b26a; --gold2:#f4d9a3; --ember:#c7782f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --num:'Montserrat', 'Manrope', sans-serif;   /* все цифры - этим шрифтом, у него цифры одной высоты */
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+em{font-style:italic;color:var(--gold2)}
+.num{font-family:var(--num);font-style:normal;font-variant-numeric:lining-nums tabular-nums}
+
+/* Плёночное зерно поверх всего - еле заметное, для киношного ощущения */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ===== ОБЩИЕ ЭЛЕМЕНТЫ ===== */
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.h2{font:500 clamp(38px,6vw,72px)/1.02 var(--serif);letter-spacing:-.01em;margin:18px 0 22px}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:640px}
+section{position:relative;padding:clamp(90px,12vw,160px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;font:600 15px/1 var(--sans);letter-spacing:.02em;transition:transform .3s,background .3s,color .3s,border-color .3s;cursor:pointer;border:0}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--ember));color:#1a120a}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1px solid rgba(243,237,228,.3);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.ico{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[data-rise]{will-change:transform,opacity}
+.nofx body::after{display:none}.nofx .top.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,10,9,.95)}
+
+/* ===== РАЗДЕЛ: ШАПКА ===== */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,backdrop-filter .4s}
+.top.solid{background:rgba(11,10,9,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font:800 clamp(17px,2vw,24px)/1 var(--num);letter-spacing:.03em;color:var(--text);white-space:nowrap}
+.logo span{font:600 10px/1 var(--num);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+.top .btn{padding:12px 22px;font-size:14px}
+
+/* ===== РАЗДЕЛ: ПЕРВЫЙ ЭКРАН (видео на фоне) ===== */
+.hero{min-height:calc(100svh + 120px);padding:0;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+/* Низ фона плавно уходит в цвет страницы - без «обрезанного» края под текстом */
+.hero .shade{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 70% 30%,transparent 0,rgba(11,10,9,.5) 70%),
+  linear-gradient(180deg,rgba(11,10,9,.55) 0,rgba(11,10,9,.12) 30%,rgba(11,10,9,.75) 62%,var(--bg) 92%)}
+.bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:2}
+.bar.t{top:0}.bar.b{bottom:0}
+.hero-in{position:relative;z-index:3;padding-bottom:clamp(150px,22vh,220px)}
+.hero h1{font:500 clamp(54px,10vw,128px)/.95 var(--serif);letter-spacing:-.02em;margin:22px 0 26px}
+.hero p{max-width:560px;color:#d9d0c4;font-size:clamp(16px,1.7vw,20px);margin-bottom:34px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:30px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.hero .note i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(224,178,106,.18);flex:none}
+
+/* ===== РАЗДЕЛ: ВСЁ БЕРЁМ НА СЕБЯ ===== */
+#care{padding-top:clamp(40px,6vw,80px)}
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:56px}
+.care{background:var(--bg);padding:36px 32px 38px}
+.care h3{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.care h3 .num{font-size:16px;font-weight:600;color:var(--text)}
+.care h3 b{font:italic 700 clamp(27px,2.6vw,32px)/1.05 var(--serif);color:var(--gold2)}
+.care p{color:var(--muted);font-size:15.5px}
+
+/* ===== РАЗДЕЛ: ЧТО ВЫ ПОЛУЧИТЕ ===== */
+.gets{background:var(--bg2)}
+.get-list{margin-top:50px;border-top:1px solid var(--line)}
+.get{display:grid;grid-template-columns:72px 1fr 1.1fr;gap:24px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line)}
+.get .icon{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,rgba(224,178,106,.12),transparent 70%)}
+.get h3{font:500 clamp(30px,3.6vw,46px)/1.05 var(--serif)}
+.get p{color:var(--muted)}
+.tag{display:inline-block;margin-left:10px;padding:5px 11px;border:1px solid var(--gold);border-radius:999px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);vertical-align:middle}
+
+/* ===== РАЗДЕЛ: ПАКЕТЫ ===== */
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;align-items:stretch}
+.pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.pack.premium{background:linear-gradient(180deg,#231a10,var(--card) 55%);border-color:rgba(224,178,106,.6);box-shadow:0 30px 90px -30px rgba(199,120,47,.5)}
+.pack .media{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.pack .media video{width:100%;height:100%;object-fit:cover}
+.pack .media .cap{position:absolute;inset:auto 0 0 0;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-size:13px;color:#e8dfd2;transition:opacity .4s}
+.pack .media.on .cap{opacity:0}
+.badge{position:absolute;top:16px;left:16px;z-index:2;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a120a;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pack .body{padding:32px 32px 34px;display:flex;flex-direction:column;flex:1}
+.pack h3{font:500 clamp(36px,3.6vw,46px)/1 var(--serif)}
+.pack h3 em{display:block;font-size:.62em;margin-top:6px}
+.pack .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--gold2)}
+.chip .num{font-weight:700}
+.pack .promise{color:#d6ccbf;margin:16px 0 4px;font-size:16px}
+.pack ul{list-style:none;margin:20px 0 28px;display:grid;gap:14px;flex:1}
+.pack li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
+.pack li .ico{width:22px;height:22px;margin-top:1px}
+.pack li b{display:block;font-weight:600}
+.pack li small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.price{font:700 clamp(38px,4vw,46px)/1 var(--num);letter-spacing:-.01em;margin-bottom:22px}
+.price small{font:500 16px var(--num);color:var(--muted);margin-left:6px}
+.play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;backdrop-filter:blur(6px);flex:none}
+.play::before{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:4px}
+.travel{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--muted);font-size:14px}
+.travel .ico{width:18px;height:18px}
+
+/* Дополнение: ролик дня (SDE) */
+.extra{display:grid;grid-template-columns:1fr 1.2fr;gap:0;margin-top:70px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--bg2)}
+.extra .art{position:relative;min-height:320px;background:
+  radial-gradient(60% 70% at 30% 40%,rgba(224,178,106,.35),transparent 70%),
+  radial-gradient(50% 60% at 80% 80%,rgba(199,120,47,.3),transparent 70%),#0e0c0a;display:grid;place-items:center}
+.screen{width:72%;aspect-ratio:16/9;border:1px solid rgba(244,217,163,.45);border-radius:10px;display:grid;place-items:center;box-shadow:0 0 80px rgba(224,178,106,.25);background:rgba(0,0,0,.35)}
+.screen span{font:italic 600 clamp(24px,3vw,34px)/1 var(--serif);color:var(--gold2)}
+.extra .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.extra .txt{padding:clamp(32px,4vw,52px)}
+.extra .accent{font:italic 500 clamp(22px,2.4vw,28px)/1.2 var(--serif);color:var(--gold2);margin:4px 0 18px}
+.extra h3{font:500 clamp(34px,4vw,50px)/1.02 var(--serif);margin:14px 0 18px}
+.extra p{color:#d0c6b9;margin-bottom:14px}
+.extra .btn{margin-top:10px}
+
+/* Калькулятор */
+.calc{margin-top:24px;border:1px solid var(--line);border-radius:26px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.calc h3{font:500 clamp(32px,3.6vw,44px)/1.05 var(--serif);margin:14px 0 12px}
+.calc p{color:var(--muted)}
+.rate{margin-top:18px;font-size:15px}
+.rate .num{color:var(--gold2);font-weight:700}
+.pick{display:flex;gap:10px;margin-bottom:26px}
+.pick label{flex:1;cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 10px;border-radius:16px;border:1px solid rgba(243,237,228,.22);font-weight:600;transition:.3s}
+.pick span .ico{width:20px;height:20px;stroke:var(--muted)}
+.pick input:checked + span{border-color:var(--gold);background:rgba(224,178,106,.1);color:var(--gold2)}
+.pick input:checked + span .ico{stroke:var(--gold)}
+.hours{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;color:var(--muted);font-size:15px}
+.hours .num{font-size:22px;font-weight:700;color:var(--text)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,30%),rgba(243,237,228,.15) var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold2);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold2);border:4px solid var(--bg);cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.total .price{margin:0}
+
+/* Сроки */
+.deadline{display:flex;align-items:center;gap:22px;margin-top:24px;padding:28px 32px;border-radius:26px;background:linear-gradient(90deg,rgba(224,178,106,.12),rgba(224,178,106,.02));border:1px solid var(--line)}
+.deadline .icon{width:64px;height:64px;border-radius:50%;border:1px solid rgba(224,178,106,.5);display:grid;place-items:center;flex:none}
+.deadline b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 var(--serif)}
+.deadline span{color:var(--muted);font-size:15px}
+
+/* ===== РАЗДЕЛ: ПРИМЕРЫ РАБОТ ===== */
+.reel{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:18px;margin-top:56px}
+.clip{position:relative;border-radius:20px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}
+.clip:first-child{grid-row:1/3;aspect-ratio:auto;min-height:100%}
+.clip video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.clip:hover video{transform:scale(1.04)}
+.clip .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);display:flex;justify-content:space-between;align-items:flex-end;transition:opacity .4s}
+.clip .cap b{font:500 28px/1 var(--serif)}
+.clip.on .cap{opacity:0;pointer-events:none}
+
+/* ===== РАЗДЕЛ: КАК РАБОТАЕМ ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px}
+.step{border-top:1px solid var(--gold);padding-top:24px}
+.step .k{font:600 12px/1 var(--num);letter-spacing:.25em;color:var(--gold)}
+.step h3{font:500 30px/1.05 var(--serif);margin:16px 0 10px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ===== РАЗДЕЛ: О НАС ===== */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.about-photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.about-photo img{width:100%;height:115%;object-fit:cover}
+.about p{color:#d4cabd;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.fact b{display:block;font:700 40px/1 var(--num);color:var(--gold2);margin-bottom:6px}
+.fact span{font-size:13.5px;color:var(--muted)}
+
+/* ===== РАЗДЕЛ: КОНТАКТЫ ===== */
+.final{text-align:center;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:40%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(199,120,47,.22),transparent 60%);pointer-events:none}
+.final .h2{max-width:900px;margin-left:auto;margin-right:auto}
+.final .lead{margin:0 auto 40px}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.phone{display:block;margin-top:38px;font:600 clamp(26px,3.6vw,38px)/1 var(--num);color:var(--gold2);letter-spacing:.01em}
+footer{padding:34px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+
+.sticky{display:none}
+
+/* ===== ТЕЛЕФОН И ПЛАНШЕТ ===== */
+@media (max-width:980px){
+  .care-grid,.packs{grid-template-columns:1fr}
+  .packs{gap:28px}
+  .extra,.calc{grid-template-columns:1fr}
+  .extra .art{min-height:220px}
+  .steps{grid-template-columns:1fr 1fr}
+  .about .wrap{grid-template-columns:1fr}
+  .get{grid-template-columns:60px 1fr;gap:8px 18px}
+  .get p{grid-column:2}
+  .reel{grid-template-columns:1fr;grid-template-rows:auto}
+  .clip:first-child{grid-row:auto;aspect-ratio:16/9;min-height:0}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .top .btn{display:none}
+  .steps{grid-template-columns:1fr}
+  .care{padding:28px 24px}
+  .pack .body{padding:28px 22px 30px}
+  .facts{gap:10px}
+  .fact b{font-size:30px}
+  .get{grid-template-columns:48px 1fr}
+  .get .icon{width:48px;height:48px}
+  .get .icon .ico{width:22px;height:22px}
+  .hero .btns .btn{flex:1;padding:16px 14px;white-space:nowrap;font-size:14px}
+  .deadline{padding:22px;gap:16px;align-items:flex-start}
+  .deadline .icon{width:48px;height:48px}
+  .total .btn{width:100%}
+  .sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;padding:16px;transform:translateY(130%);transition:transform .4s}
+  .sticky.show{transform:none}
+}
+@media (prefers-reduced-motion:reduce){[data-rise]{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== ИКОНКИ (рисуются один раз, используются ниже через <use>) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 9.5l3 2.5-3 2.5z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+</svg>
+
+<!-- ===== РАЗДЕЛ: ШАПКА ===== -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="logo"><b>THE HYPE UNIVERSE</b><span>Production</span></a>
+    <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать дату</a>
+  </div>
+</header>
+
+<!-- ===== РАЗДЕЛ: ПЕРВЫЙ ЭКРАН =====
+     ЗАГЛУШКА: video/events.mp4 - лёгкая копия со студийного сайта (854x480).
+     Владелец пришлёт исходник: вырезать 20-30 с БЕЗ пережатия и положить сюда же. -->
+<section class="hero" id="hero">
+  <video id="heroVideo" src="video/events.mp4" poster="video/events.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="bar t" id="barT"></div>
+  <div class="wrap hero-in" id="heroIn">
+    <div class="kicker">Новогодние корпоративы · фото и видео под ключ</div>
+    <h1>Ваш корпоратив<br><em>как в кино</em></h1>
+    <p>Вы празднуете вместе с командой. Мы снимаем, монтируем и отдаём готовую историю вечера, которую хочется пересматривать.</p>
+    <div class="btns">
+      <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать дату</a>
+      <a href="#packages" class="btn btn-ghost">Смотреть пакеты</a>
+    </div>
+    <div class="note"><i></i>Декабрь - самый плотный месяц. Дату лучше закрепить заранее.</div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: ВСЁ БЕРЁМ НА СЕБЯ ===== -->
+<section id="care">
+  <div class="wrap">
+    <div data-rise>
+      <div class="kicker">Под ключ</div>
+      <h2 class="h2">Вам остаётся<br><em>только праздновать</em></h2>
+      <p class="lead">Всё, что связано со съёмкой, мы берём на себя. От первого звонка до готовых файлов. Вам не нужно ничего согласовывать, искать технику или объяснять, что снимать.</p>
+    </div>
+    <div class="care-grid" data-rise>
+      <div class="care"><h3><span class="num">01.</span><b>План съёмки</b></h3><p>Заранее узнаём программу вечера, сверяемся с ведущим и знаем, где будут главные моменты: поздравления, награждения, выступления.</p></div>
+      <div class="care"><h3><span class="num">02.</span><b>Команда</b></h3><p>Приезжаем до начала, ставим свет и звук, пока гости ещё собираются.</p></div>
+      <div class="care"><h3><span class="num">03.</span><b>Кинотехника</b></h3><p>Камеры Sony Cinema Line, стабилизаторы, свет и звук. Картинка уровня большого экрана.</p></div>
+      <div class="care"><h3><span class="num">04.</span><b>Без суеты</b></h3><p>Работаем незаметно. Гости ведут себя естественно, поэтому кадры получаются живыми.</p></div>
+      <div class="care"><h3><span class="num">05.</span><b>Монтаж и цвет</b></h3><p>Собираем историю вечера, подбираем музыку и делаем цвет в киношном стиле.</p></div>
+      <div class="care"><h3><span class="num">06.</span><b>Готово в срок</b></h3><p>Материалы у вас в течение двух недель, часто раньше.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: ЧТО ВЫ ПОЛУЧИТЕ ===== -->
+<section class="gets" id="gets">
+  <div class="wrap">
+    <div data-rise>
+      <div class="kicker">Результат</div>
+      <h2 class="h2">Что останется <em>после вечера</em></h2>
+    </div>
+    <div class="get-list">
+      <div class="get" data-rise><div class="icon"><svg class="ico"><use href="#i-film"/></svg></div><h3>Клип вечера</h3><p>Короткий фильм в стиле кинотрейлера. Его покажут на планёрке, отправят тем, кто не смог прийти, и выложат в соцсети компании.</p></div>
+      <div class="get" data-rise><div class="icon"><svg class="ico"><use href="#i-reel"/></svg></div><h3>Рилсы <span class="tag">в подарок</span></h3><p>Вертикальные ролики для соцсетей компании и личных страниц сотрудников. Готовы к публикации.</p></div>
+      <div class="get" data-rise><div class="icon"><svg class="ico"><use href="#i-cam"/></svg></div><h3>Все удачные кадры</h3><p>Отбор и обработка. Портреты, общие планы, эмоции, детали праздника.</p></div>
+      <div class="get" data-rise><div class="icon"><svg class="ico"><use href="#i-folder"/></svg></div><h3>Общая папка</h3><p>Все материалы по одной ссылке. Любой сотрудник сам скачает свои фото и видео. Так делают немногие.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: ПАКЕТЫ =====
+     Два готовых пакета (у каждого свой пример-ролик), дополнение «Ролик дня», калькулятор, сроки.
+     ЗАГЛУШКИ роликов: «Стандарт» - video/promo.mp4, «Премиум» - video/events.mp4. Владелец пришлёт свои. -->
+<section id="packages">
+  <div class="wrap">
+    <div data-rise>
+      <div class="kicker">Стоимость</div>
+      <h2 class="h2">Каким запомнится <em>ваш вечер</em></h2>
+      <p class="lead">Цена под ключ. Съёмка, монтаж, обработка и выезд уже внутри. Нажмите на ролик и посмотрите, что вы получите.</p>
+    </div>
+
+    <div class="packs">
+      <!-- ПАКЕТ 1: СТАНДАРТ -->
+      <div class="pack" data-rise>
+        <div class="media"><video src="video/promo.mp4" poster="video/promo.jpg" preload="none" playsinline loop></video><div class="cap"><span>Пример результата</span><span class="play"></span></div></div>
+        <div class="body">
+          <h3>Стандарт</h3>
+          <div class="meta"><span class="chip"><span class="num">8</span> часов съёмки</span><span class="chip">Фото + видео</span></div>
+          <p class="promise">Красивая и живая история вашего вечера. Всё самое важное - в кадре.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-film"/></svg><span><b>Клип вечера</b><small>Динамичный ролик под музыку: эмоции, тосты, танцы, лучшие моменты</small></span></li>
+            <li><svg class="ico"><use href="#i-cam"/></svg><span><b>Все удачные фото</b><small>С отбором и обработкой</small></span></li>
+            <li><svg class="ico"><use href="#i-folder"/></svg><span><b>Общая папка</b><small>Каждый сотрудник скачает свои фото и видео</small></span></li>
+          </ul>
+          <div class="price"><span class="num">170 000</span><small>₽</small></div>
+          <a href="https://t.me/ronnimaks" class="btn btn-ghost" target="_blank" rel="noopener">Выбрать Стандарт</a>
+        </div>
+      </div>
+
+      <!-- ПАКЕТ 2: ПРЕМИУМ CINEMATIC (главный) -->
+      <div class="pack premium" data-rise>
+        <div class="media"><span class="badge">Премиум</span><video src="video/events.mp4" poster="video/events.jpg" preload="none" playsinline loop></video><div class="cap"><span>Пример результата</span><span class="play"></span></div></div>
+        <div class="body">
+          <h3>Премиум<em>Cinematic видео</em></h3>
+          <div class="meta"><span class="chip"><span class="num">8</span> часов съёмки</span><span class="chip">Фото + кино</span><span class="chip"><span class="num">2</span> рилса</span><span class="chip">Режиссура и монтаж как в Netflix</span><span class="chip">Репортаж с комментариями гостей</span><span class="chip">Профессиональный саунд-дизайн</span></div>
+          <p class="promise">Фильм о вашем корпоративе, который смотрится как кино на большом экране. Его будут пересматривать весь год.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-star"/></svg><span><b>Cinematic-фильм вечера</b><small>Сценарий, режиссура и монтаж уровня кино: каждый кадр как постер</small></span></li>
+            <li><svg class="ico"><use href="#i-light"/></svg><span><b>Киношный свет и картинка</b><small>Продуманный свет и цвет, сотрудники выглядят как герои фильма</small></span></li>
+            <li><svg class="ico"><use href="#i-reel"/></svg><span><b>2 рилса в подарок</b><small>Готовые вертикальные ролики для соцсетей компании</small></span></li>
+            <li><svg class="ico"><use href="#i-cam"/></svg><span><b>Все удачные фото</b><small>С отбором и обработкой</small></span></li>
+            <li><svg class="ico"><use href="#i-folder"/></svg><span><b>Общая папка</b><small>Каждый сотрудник скачает свои фото и видео</small></span></li>
+          </ul>
+          <div class="price"><span class="num">250 000</span><small>₽</small></div>
+          <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Выбрать Премиум</a>
+        </div>
+      </div>
+    </div>
+    <div class="travel" data-rise><svg class="ico"><use href="#i-pin"/></svg>Выезд по Москве и ближнему Подмосковью уже входит в стоимость.</div>
+
+    <!-- ДОПОЛНЕНИЕ: РОЛИК ДНЯ (SDE) -->
+    <div class="extra" data-rise>
+      <div class="art"><div class="screen"><span>Ролик дня</span></div><img src="img/sde.jpg" onerror="this.remove()" alt="Гости смеются, глядя на экран с роликом вечера" loading="lazy"></div>
+      <div class="txt">
+        <div class="kicker">Можно добавить к любому пакету</div>
+        <h3>Ролик дня - <em>SDE</em></h3>
+        <p class="accent">Увидеть себя на большом экране в тот же вечер</p>
+        <p>Вечер в самом разгаре, и вдруг гаснет свет, а на большом экране появляется фильм о том, что происходило всего пару часов назад.</p>
+        <p>Коллеги узнают себя, смешные интервью, первые тосты, лучшие кадры вечера. Зал смеётся, аплодирует, а ролик тут же разлетается по телефонам. Такой финал запомнят надолго.</p>
+        <a href="https://t.me/ronnimaks" class="btn btn-ghost" target="_blank" rel="noopener">Хочу ролик дня</a>
+      </div>
+    </div>
+
+    <!-- ПОЧАСОВАЯ СЪЁМКА: только цена часа, без расчёта итога -->
+    <div class="calc" data-rise>
+      <div>
+        <div class="kicker">Свой вариант</div>
+        <h3>Почасовая <em>съёмка</em></h3>
+        <p>Фотограф или видеограф - на ваш выбор.</p>
+      </div>
+      <div class="total">
+        <div class="price"><span class="num">10 000</span><small>₽ / час</small></div>
+        <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Забронировать</a>
+      </div>
+    </div>
+
+    <!-- СРОКИ -->
+    <div class="deadline" data-rise>
+      <div class="icon"><svg class="ico"><use href="#i-clock"/></svg></div>
+      <div><b>Всё готово за <span class="num">2</span> недели</b><span>Часто раньше. Нужно срочно - договоримся.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: ПРИМЕРЫ РАБОТ =====
+     ЗАГЛУШКА: ролики со студийного сайта. Заменить файлы в video/ и подписи <b>. -->
+<section id="works">
+  <div class="wrap">
+    <div data-rise>
+      <div class="kicker">Портфолио</div>
+      <h2 class="h2">Как это <em>выглядит</em></h2>
+      <p class="lead">Нажмите на ролик, чтобы включить со звуком.</p>
+    </div>
+    <div class="reel" data-rise>
+      <div class="clip"><video src="video/events.mp4" poster="video/events.jpg" preload="none" playsinline loop></video><div class="cap"><b>Мероприятия</b><span class="play"></span></div></div>
+      <div class="clip"><video src="video/promo.mp4" poster="video/promo.jpg" preload="none" playsinline loop></video><div class="cap"><b>Реклама</b><span class="play"></span></div></div>
+      <div class="clip"><video src="video/music.mp4" poster="video/music.jpg" preload="none" playsinline loop></video><div class="cap"><b>Клипы</b><span class="play"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: КАК РАБОТАЕМ ===== -->
+<section id="steps">
+  <div class="wrap">
+    <div data-rise>
+      <div class="kicker">Как работаем</div>
+      <h2 class="h2">Четыре <em>простых шага</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-rise><div class="k">ШАГ 1</div><h3>Заявка</h3><p>Напишите или позвоните. Назовите дату и площадку.</p></div>
+      <div class="step" data-rise><div class="k">ШАГ 2</div><h3>Короткий созвон</h3><p>Узнаём программу и пожелания, закрепляем дату.</p></div>
+      <div class="step" data-rise><div class="k">ШАГ 3</div><h3>Съёмка</h3><p>Приезжаем заранее, работаем весь вечер. Вы отдыхаете.</p></div>
+      <div class="step" data-rise><div class="k">ШАГ 4</div><h3>Готовый результат</h3><p>Клип, рилсы и фото приходят одной ссылкой.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: О НАС ===== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-photo" data-rise><img id="aboutImg" src="img/me.jpg" alt="Ронни Макс на съёмке" loading="lazy"></div>
+    <div data-rise>
+      <div class="kicker">О нас</div>
+      <h2 class="h2">Снимаем так,<br><em>чтобы хотелось пересматривать</em></h2>
+      <p>Меня зовут Ронни Макс, я основатель продакшна The Hype Universe. В видеопроизводстве больше 10 лет. За это время вокруг меня собралась команда операторов, фотографов и монтажёров.</p>
+      <p>Нужна картинка уровня Netflix? Сделаем. Масштабное событие в несколько камер? Есть техника и опыт.</p>
+      <div class="facts">
+        <div class="fact"><b>10+</b><span>лет в видео&shy;производстве</span></div>
+        <div class="fact"><b>10</b><span>камер на крупном событии</span></div>
+        <div class="fact"><b>РФ</b><span>снимаем по всей России</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛ: КОНТАКТЫ ===== -->
+<section class="final" id="contacts">
+  <div class="wrap" data-rise>
+    <div class="kicker">Бронирование</div>
+    <h2 class="h2">Пусть этот Новый&nbsp;год<br><em>останется в кадре</em></h2>
+    <p class="lead">Напишите дату и площадку. Ответим в течение дня и пришлём точный расчёт.</p>
+    <div class="contacts">
+      <a href="https://t.me/ronnimaks" class="btn btn-gold" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://web.max.ru/-74806356637039" class="btn btn-ghost" target="_blank" rel="noopener">MAX</a>
+      <a href="mailto:Ronnimaks@yandex.ru" class="btn btn-ghost">Почта</a>
+    </div>
+    <a href="tel:+79961260245" class="phone">+7 996 126-02-45</a>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© The Hype Universe Production</span><span>Москва · Россия</span></div></footer>
+
+<a href="https://t.me/ronnimaks" class="btn btn-gold sticky" id="sticky" target="_blank" rel="noopener">Забронировать дату</a>
+
+<script>
+/* ===== АНИМАЦИЯ ОТ ПРОКРУТКИ =====
+   Всё движется плавно вместе с прокруткой, без резких «появлений». */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ДИАГНОСТИКА дёргания (временно): ?noanim - блоки без движения от прокрутки,
+     ?nofx - без зерна и размытия шапки. Обычная ссылка работает как раньше. */
+  const Q = location.search, noAnim = Q.includes('noanim');
+  if (Q.includes('nofx')) document.documentElement.classList.add('nofx');
+  const rise = [...document.querySelectorAll('[data-rise]')];
+  const top = document.getElementById('top'), sticky = document.getElementById('sticky');
+  const hv = document.getElementById('heroVideo'), hin = document.getElementById('heroIn');
+  const bT = document.getElementById("barT");
+  const img = document.getElementById('aboutImg');
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    top.classList.toggle('solid', y > 40);
+    sticky.classList.toggle('show', y > vh * .8 && y < document.body.scrollHeight - vh * 1.6);
+    if (reduce) return;
+    const h = Math.min(y / vh, 1);
+    hv.style.transform = 'scale(' + (1 + h * .12) + ')';
+    bT.style.height = (h * 11) + 'vh';
+    hin.style.transform = 'translateY(' + (-h * 80) + 'px)';
+    hin.style.opacity = 1 - h * 1.2;
+    if (!noAnim) for (const el of rise){
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .38)));
+      el.style.opacity = .08 + p * .92;
+      el.style.transform = 'translateY(' + ((1 - p) * 46) + 'px)';
+    }
+    if (img){ const r = img.parentNode.getBoundingClientRect(); img.style.transform = 'translateY(' + (-(1 - (r.top + r.height) / (vh + r.height)) * 13) + '%)'; }
+  }
+  addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+  addEventListener('resize', frame);
+  frame();
+})();
+
+/* ===== ВИДЕО: включение со звуком по нажатию (портфолио и примеры в пакетах) ===== */
+document.querySelectorAll('.clip, .pack .media').forEach(c => {
+  const v = c.querySelector('video');
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.clip.on, .media.on').forEach(o => { if (o !== c){ o.classList.remove('on'); o.querySelector('video').pause(); } });
+    if (v.paused){ v.muted = false; v.play(); c.classList.add('on'); } else { v.pause(); c.classList.remove('on'); }
+  });
+});
+
+</script>
+
+<div id="meter" style="position:fixed;right:10px;top:8px;z-index:99;pointer-events:none;background:#000d;color:#fff;font:600 11px/1.45 monospace;padding:6px 9px;border-radius:8px;border:1px solid #fff5;white-space:pre"></div>
+<script>
+/* СЧЁТЧИК ДИАГНОСТИКИ: на сколько гуляет высота окна и высота первого экрана */
+addEventListener('load', function(){
+  const hero=document.querySelector('.hero'), m=document.getElementById('meter');
+  let w0=1e9,w1=0,h0=1e9,h1=0,n=-1;
+  function upd(){ const w=innerHeight,h=hero.offsetHeight; n++;
+    w0=Math.min(w0,w);w1=Math.max(w1,w);h0=Math.min(h0,h);h1=Math.max(h1,h);
+    m.textContent='ПРОБА 1\nокно гуляет: '+(w1-w0)+' px\nсайт сдвинут: '+(h1-h0)+' px\nизменений: '+n; }
+  addEventListener('resize',upd); upd();
+});
+</script>
+</body>
+</html>
